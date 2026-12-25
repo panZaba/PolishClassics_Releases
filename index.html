@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polish Classics – tarcze Wear OS w stylu polskich klasyków</title>
+<meta name="description" content="Polish Classics: darmowe tarcze na zegarki z Wear OS inspirowane deskami rozdzielczymi Poloneza i Dużego Fiata. Instalujesz je aplikacją na telefon.">
+<meta name="theme-color" content="#0d0f12">
+<meta property="og:title" content="Polish Classics – tarcze Wear OS w stylu polskich klasyków">
+<meta property="og:description" content="Deska rozdzielcza Poloneza i Dużego Fiata na nadgarstku. Darmowe tarcze na Wear OS, instalacja aplikacją na telefon.">
+<meta property="og:image" content="https://panzaba.github.io/PolishClassics_Releases/img/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --bg2: #14171c;
+    --card: #171b21;
+    --line: #262b33;
+    --text: #ece8de;
+    --muted: #a39f94;
+    --accent: #f2a900;
+    --accent2: #ffc94d;
+    --red: #e3262d;
+    --green: #3fcf4d;
+    --blue: #3b8cff;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1100px 560px at 78% -8%, #2a1f0a 0%, transparent 62%), var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent2); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* nagłówek */
+  header { padding: 18px 0; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .06em; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+  .logo img { width: 34px; height: 34px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 36px 0 56px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 26px; max-width: 34em; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+  .btn-main { background: var(--accent); color: #1a1205; }
+  .btn-main:hover, .btn-main:focus-visible { background: var(--accent2); }
+  .btn-alt { border: 1px solid var(--line); color: var(--text); background: var(--bg2); }
+  .btn-alt:hover, .btn-alt:focus-visible { border-color: var(--accent); }
+  .note { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+  .watches { display: flex; justify-content: center; gap: 14px; align-items: center; }
+  .watches img { width: min(46%, 250px); height: auto; border-radius: 50%; box-shadow: 0 10px 40px rgba(0, 0, 0, .55), 0 0 0 1px #2c3038; }
+  .watches img:nth-child(2) { margin-top: 36px; }
+
+  /* sekcje */
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.7rem; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+
+  /* tarcze */
+  .faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .face { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; gap: 20px; align-items: flex-start; }
+  .face img { width: 130px; height: 130px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px #2c3038; }
+  .face h3 { margin: 0 0 4px; font-size: 1.25rem; }
+  .tag { display: inline-block; font-size: .75rem; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 8px; }
+  .tag.ok { color: var(--green); border-color: #1f4a26; }
+  .tag.test { color: var(--accent2); border-color: #5a4310; }
+  .face p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+  /* kontrolki */
+  .lamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 26px; }
+  .lamp { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: .92rem; color: var(--muted); }
+  .lamp b { color: var(--text); display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .dot { width: 22px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  /* kroki */
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 18px 64px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #1a1205; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  ol.steps b { color: var(--text); }
+  ol.steps span { color: var(--muted); }
+  .need { margin-top: 22px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; color: var(--muted); }
+  .need b { color: var(--text); }
+
+  /* pomoc / uczciwie */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  .honest { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .honest div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; color: var(--muted); font-size: .95rem; }
+  .honest b { color: var(--text); display: block; margin-bottom: 4px; }
+
+  /* kawa i stopka */
+  .coffee { text-align: center; }
+  .coffee p { color: var(--muted); max-width: 36em; margin: 0 auto 20px; }
+  .btn-coffee { background: var(--bg2); border: 1px solid var(--accent); color: var(--accent2); }
+  .btn-coffee:hover, .btn-coffee:focus-visible { background: var(--accent); color: #1a1205; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 18px; }
+    .watches { order: -1; }
+    .face { flex-direction: column; align-items: center; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img src="img/icon.png" alt="" width="34" height="34">POLISH<span>CLASSICS</span></a>
+    <nav class="nav-links" aria-label="Menu">
+      <a href="#tarcze">Tarcze</a>
+      <a href="#instalacja">Instalacja</a>
+      <a href="#pomoc">Pomoc</a>
+      <a href="#uczciwie">Uczciwie</a>
+      <a href="#kawa">Kawa ☕</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <div>
+      <h1>Deska rozdzielcza <em>polskiego klasyka</em> na Twoim nadgarstku</h1>
+      <p class="lead">Tarcze na zegarki z Wear OS inspirowane wskaźnikami Poloneza i Dużego Fiata. Darmowe, bez reklam i bez zakładania konta. Instalujesz je prostą aplikacją na telefon.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="https://github.com/panZaba/PolishClassics_Releases/releases/latest/download/PolishClassics.apk">⬇ Pobierz aplikację (APK)</a>
+        <a class="btn btn-alt" href="#instalacja">Jak zainstalować?</a>
+      </div>
+      <p class="note">Aplikacja na telefon z Androidem 11 lub nowszym · zegarek z Wear OS 4 lub nowszym</p>
+    </div>
+    <div class="watches">
+      <img src="img/polonez.png" alt="Tarcza Polonez: zielone podświetlenie, dwie wskazówki, bębenki z godziną i krokami" width="360" height="360">
+      <img src="img/fiat125p.png" alt="Tarcza Duży Fiat: taśmowy prędkościomierz z godziną, czerwonym paskiem i bębenkami" width="360" height="360">
+    </div>
+  </div>
+
+  <section id="tarcze">
+    <div class="wrap">
+      <h2>Tarcze</h2>
+      <p class="sub">Każda tarcza ma wersję dzienną i nocną oraz przyciemniony tryb Always‑On.</p>
+
+      <div class="faces">
+        <!-- NOWA TARCZA: skopiuj cały blok <article class="face"> … </article>, podmień obrazek (img/…), nazwę i opis. -->
+        <article class="face">
+          <img src="img/polonez.png" alt="Tarcza Polonez" width="130" height="130" loading="lazy">
+          <div>
+            <h3>Polonez</h3>
+            <span class="tag ok">sprawdzona na Galaxy Watch5</span>
+            <p>Deska rozdzielcza FSO Polonez: dwie wskazówki, bębenkowa godzina i licznik kroków, cztery kontrolki. W nocy zielone podświetlenie.</p>
+          </div>
+        </article>
+        <article class="face">
+          <img src="img/fiat125p.png" alt="Tarcza Duży Fiat MR'73" width="130" height="130" loading="lazy">
+          <div>
+            <h3>Duży Fiat – MR'73</h3>
+            <span class="tag test">nowość · w testach</span>
+            <p>Taśmowy prędkościomierz Polskiego Fiata 125p: godzina i minuta na skali, czerwony pasek rosnący przez minutę, bębenki z datą (np. 26GRU) i krokami, cztery kontrolki. W nocy ciepłe żarówki pod szkłem.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="lamps" aria-label="Kontrolki">
+        <div class="lamp"><b><span class="dot" style="background:var(--green)"></span>Powiadomienia</b>Miga, gdy masz nieprzeczytane powiadomienia.</div>
+        <div class="lamp"><b><span class="dot" style="background:var(--red)"></span>Bateria</b>Ładowanie: nie świeci. Poniżej 20% pulsuje, do 50% miga, powyżej świeci.</div>
+        <div class="lamp"><b><span class="dot" style="background:var(--blue)"></span>Kroki</b>Poniżej 3000 kroków miga, do 6000 pulsuje, od 6000 świeci.</div>
+        <div class="lamp"><b><span class="dot" style="background:var(--accent)"></span>Przerwa na ruch</b>Pulsuje w minutach 55–59 każdej godziny, od 8:55 do 16:59.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalacja">
+    <div class="wrap">
+      <h2>Instalacja w 5 krokach</h2>
+      <p class="sub">Aplikacji nie ma w Sklepie Play, instalujesz ją z pliku APK. Zajmuje to kilka minut.</p>
+      <ol class="steps">
+        <li><b>Pobierz aplikację</b> <span>na telefon przyciskiem „Pobierz aplikację (APK)” u góry strony. Zawsze dostajesz najnowszą wersję.</span></li>
+        <li><b>Zainstaluj ją.</b> <span>Otwórz pobrany plik. Jeśli Android zapyta, zezwól przeglądarce na instalowanie aplikacji z nieznanych źródeł.</span></li>
+        <li><b>Przygotuj zegarek.</b> <span>Ustawienia → Informacje o zegarku → Informacje o oprogramowaniu: siedem razy dotknij „Wersja oprogramowania” (nazwy mogą się trochę różnić zależnie od zegarka). Potem w Opcjach programisty włącz „Debugowanie ADB” i „Debugowanie przez Wi‑Fi”. Zegarek musi być w tej samej sieci Wi‑Fi co telefon.</span></li>
+        <li><b>Wybierz tarczę w aplikacji.</b> <span>Otwórz Polish Classics, dotknij tarczy i idź za podpowiedziami: aplikacja sama znajdzie zegarek, poprosi o 6‑cyfrowy kod z zegarka i zainstaluje tarczę.</span></li>
+        <li><b>Włącz tarczę na zegarku.</b> <span>Przytrzymaj palec na obecnej tarczy, przesuń na sam koniec w prawo, dotknij „+” i wybierz nową tarczę. Na koniec wyłącz debugowanie.</span></li>
+      </ol>
+      <div class="need"><b>Czego potrzebujesz:</b> telefon z Androidem 11 lub nowszym, zegarek z Wear OS 4 lub nowszym (sprawdzałem tylko Galaxy Watch5), obie rzeczy w tej samej sieci Wi‑Fi.</div>
+    </div>
+  </section>
+
+  <section id="pomoc">
+    <div class="wrap">
+      <h2>Gdy coś nie działa</h2>
+      <p class="sub">Najczęstsze kłopoty i co zrobić.</p>
+      <details>
+        <summary>Zegarek nie pojawia się na liście</summary>
+        <p>Telefon i zegarek muszą być w tej samej sieci Wi‑Fi (zegarek musi mieć własne Wi‑Fi, samo połączenie Bluetooth nie wystarczy). Na zegarku musi być otwarty ekran „Sparuj nowe urządzenie”.</p>
+      </details>
+      <details>
+        <summary>Instalacja się zawiesza albo kończy błędem</summary>
+        <p>Na zegarku wyłącz i ponownie włącz „Debugowanie przez Wi‑Fi”, wybierz zegarek na liście jeszcze raz i spróbuj ponownie. Aplikacja ponawia próby sama, a pod spodem ma dziennik z przyciskiem „Kopiuj”, który pokazuje, na którym etapie coś się zatrzymało.</p>
+      </details>
+      <details>
+        <summary>Android nie pozwala zainstalować pliku</summary>
+        <p>Zezwól przeglądarce, z której pobrałeś plik, na instalowanie aplikacji z nieznanych źródeł. Telefony Samsunga mogą dodatkowo blokować to funkcją Auto Blocker (nie sprawdzałem).</p>
+      </details>
+      <details>
+        <summary>Na liście nie ma nowej tarczy</summary>
+        <p>Nowe tarcze pobierają się z internetu przy uruchomieniu aplikacji. Dotknij „Sprawdź nowe tarcze” na pierwszym ekranie. Bez internetu aplikacja pokazuje ostatnio pobraną listę.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="uczciwie">
+    <div class="wrap">
+      <h2>Uczciwie o projekcie</h2>
+      <p class="sub">Co warto wiedzieć, zanim zainstalujesz.</p>
+      <div class="honest">
+        <div><b>Hobby, nie produkt</b>Robię to dla przyjemności. Projekt jest hobbystyczny, darmowy i niekomercyjny, bez reklam i bez analityki w aplikacji.</div>
+        <div><b>Sprawdzone na jednym zegarku</b>Polonez działa na Galaxy Watch5 z Wear OS 6. Na innych zegarkach nie sprawdzałem. Duży Fiat jest nowy i dopiero wchodzi w testy.</div>
+        <div><b>Skąd to się pobiera</b>Z internetu aplikacja pobiera tylko listę tarcz i pliki tarcz z GitHuba. Każdą tarczę przed instalacją sprawdza: rozmiar, sumę kontrolną i podpis autora.</div>
+        <div><b>Bateria</b>Pasek w Dużym Fiacie rusza się co sekundę, więc tarcza może zużywać więcej baterii niż Polonez. W trybie Always‑On pasek jest wyłączony.</div>
+        <div><b>Debugowanie tylko na chwilę</b>Instalacja wymaga włączenia debugowania Wi‑Fi na zegarku. Po instalacji możesz je wyłączyć i tarcza zostaje.</div>
+        <div><b>Znaki towarowe</b>Nazwy Polonez i Fiat oraz napisy na tarczach należą do ich właścicieli. Projekt nie ma związku z producentami.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kawa" class="coffee">
+    <div class="wrap">
+      <h2>Podoba się?</h2>
+      <p>Tarcze są darmowe i takie zostaną. Jeśli przywróciły Ci uśmiech przy spojrzeniu na zegarek i masz ochotę postawić autorowi kawę, będzie mi bardzo miło. To nie jest żaden obowiązek.</p>
+      <a class="btn btn-coffee" href="https://buycoffee.to/panzaba">☕ Postaw kawę</a>
+      <p class="note" style="margin-top:22px"><a href="https://github.com/panZaba/PolishClassics_Releases/releases">Wszystkie wydania i starsze wersje</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Polish Classics · tarcze Wear OS w stylu polskich klasyków. Projekt hobbystyczny i niekomercyjny.</div>
+</footer>
+
+</body>
+</html>
